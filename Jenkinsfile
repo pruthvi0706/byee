@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -17,7 +18,7 @@ pipeline {
             steps {
                 echo "Verifying Python syntax..."
 
-                bat '"C:\Users\pruth\AppData\Local\Programs\Python\Python39\python.exe" -m py_compile app.py'
+                bat '"C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python39\\python.exe" -m py_compile app.py'
             }
         }
 
@@ -25,7 +26,7 @@ pipeline {
             steps {
                 echo "Building image tagged with Build #${env.BUILD_NUMBER} and latest..."
 
-                bat '"C:\Users\pruth\AppData\Local\Programs\DockerDesktop\resources\bin\docker" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest .'
+                bat '"C:\\Users\\pruth\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest .'
             }
         }
 
@@ -33,9 +34,9 @@ pipeline {
             steps {
                 echo "Pushing versioned and latest tags to local registry..."
 
-                bat '"C:\Users\pruth\AppData\Local\Programs\DockerDesktop\resources\bin\docker" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
+                bat '"C:\\Users\\pruth\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
 
-                bat '"C:\Users\pruth\AppData\Local\Programs\DockerDesktop\resources\bin\docker" push ${REGISTRY}/${IMAGE_NAME}:latest'
+                bat '"C:\\Users\\pruth\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker" push ${REGISTRY}/${IMAGE_NAME}:latest'
             }
         }
     }
