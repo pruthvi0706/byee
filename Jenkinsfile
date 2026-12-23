@@ -3,8 +3,8 @@ pipeline {
     agent any
 
     environment {
-        REGISTRY   = "localhost:5000"
-        IMAGE_NAME = "student-demo-app"
+        REGISTRY   = 'localhost:5000'
+        IMAGE_NAME = 'student-demo-app'
     }
 
     stages {
@@ -16,7 +16,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                echo "Verifying Python syntax..."
+                echo 'Verifying Python syntax...'
 
                 bat '"C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python39\\python.exe" -m py_compile app.py'
             }
@@ -24,26 +24,36 @@ pipeline {
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                echo "Building image tagged with Build #${env.BUILD_NUMBER} and latest..."
+                echo "Building Docker image for Build #${BUILD_NUMBER}..."
 
-                bat '"C:\\Users\\pruth\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest .'
+                bat """
+                "C:\\Users\\pruth\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% -t %REGISTRY%/%IMAGE_NAME%:latest .
+                """
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                echo "Pushing versioned and latest tags to local registry..."
+                echo 'Pushing Docker images to local registry...'
 
-                bat '"C:\\Users\\pruth\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
+                bat """
+                "C:\\Users\\pruth\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%
+                """
 
-                bat '"C:\\Users\\pruth\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker" push ${REGISTRY}/${IMAGE_NAME}:latest'
+                bat """
+                "C:\\Users\\pruth\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker" push %REGISTRY%/%IMAGE_NAME%:latest
+                """
             }
         }
     }
 
     post {
         success {
-            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available in the registry."
+        }
+
+        failure {
+            echo 'Pipeline failed. Please check the Console Output.'
         }
     }
 }
